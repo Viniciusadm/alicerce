@@ -1,0 +1,39 @@
+[package]
+name = "alicerce"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+description = "Shared building blocks for axum backends: errors, validation and pagination"
+publish = false
+
+[features]
+default = []
+http = ["dep:axum", "dep:base64", "dep:form_urlencoded", "dep:serde_path_to_error", "dep:serde_urlencoded", "validation"]
+validation = ["dep:validator"]
+sqlx = ["dep:sqlx"]
+sea-orm = ["dep:sea-orm", "sqlx"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["json"], optional = true }
+base64 = { version = "0.22", optional = true }
+form_urlencoded = { version = "1", optional = true }
+sea-orm = { version = "2", default-features = false, features = ["sqlx-dep"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_path_to_error = { version = "0.1", optional = true }
+serde_urlencoded = { version = "0.7", optional = true }
+sqlx = { version = "0.9", default-features = false, optional = true }
+tracing = "0.1"
+validator = { version = "0.21", features = ["derive"], optional = true }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tokio = { version = "1", features = ["macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[test]]
+name = "http"
+required-features = ["http"]
+
+[package.metadata.docs.rs]
+all-features = true
